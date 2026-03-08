@@ -1,0 +1,119 @@
+using System; // Importa el espacio de nombres System que contiene clases básicas como Console.
+using System.Collections.Generic; // Importa clases para estructuras de datos genéricas como HashSet y Dictionary.
+
+namespace Biblioteca // Define un espacio de nombres llamado Biblioteca para organizar el código.
+{
+    class Program // Define la clase principal Program donde se ejecutará la aplicación.
+    {
+        // Conjunto para almacenar IDs de libros y evitar duplicados
+        static HashSet<string> idsLibros = new HashSet<string>(); // HashSet almacena IDs únicos de libros, evitando duplicados automáticamente.
+
+        // Diccionario para almacenar la información completa de cada libro
+        static Dictionary<string, Dictionary<string, string>> biblioteca = new Dictionary<string, Dictionary<string, string>>();
+        // Cada libro se almacena con su ID como clave, y su información (título, autor, año) en otro diccionario.
+
+        static void Main(string[] args) // Método principal que se ejecuta al iniciar el programa.
+        {
+            Menu(); // Llama al método Menu para mostrar el menú principal al usuario.
+        }
+
+        static void Menu() // Método que muestra el menú y permite interactuar con el usuario.
+        {
+            while (true) // Bucle infinito para que el menú se muestre continuamente hasta que el usuario decida salir.
+            {
+                Console.WriteLine("\n--- SISTEMA BIBLIOTECA ---"); // Imprime el título del menú.
+                Console.WriteLine("1. Registrar libro"); // Opción para registrar un libro nuevo.
+                Console.WriteLine("2. Mostrar libros"); // Opción para mostrar todos los libros registrados.
+                Console.WriteLine("3. Buscar libro"); // Opción para buscar un libro por su ID.
+                Console.WriteLine("4. Salir"); // Opción para salir del programa.
+                Console.Write("Seleccione una opción: "); // Solicita al usuario que ingrese su opción.
+
+                string opcion = Console.ReadLine(); // Lee la opción ingresada por el usuario.
+
+                switch (opcion) // Evalúa la opción seleccionada.
+                {
+                    case "1": // Si la opción es 1
+                        RegistrarLibro(); // Llama al método RegistrarLibro para agregar un nuevo libro.
+                        break;
+                    case "2": // Si la opción es 2
+                        MostrarLibros(); // Llama al método MostrarLibros para mostrar todos los libros.
+                        break;
+                    case "3": // Si la opción es 3
+                        BuscarLibro(); // Llama al método BuscarLibro para buscar un libro específico.
+                        break;
+                    case "4": // Si la opción es 4
+                        return; // Sale del método Menu y termina el programa.
+                    default: // Si el usuario ingresa una opción no válida
+                        Console.WriteLine("Opción inválida"); // Muestra un mensaje de error.
+                        break;
+                }
+            }
+        }
+
+        static void RegistrarLibro() // Método para registrar un nuevo libro.
+        {
+            Console.Write("Ingrese ID del libro: "); // Solicita al usuario ingresar un ID para el libro.
+            string idLibro = Console.ReadLine(); // Lee el ID ingresado.
+
+            if (idsLibros.Contains(idLibro)) // Verifica si el ID ya está registrado.
+            {
+                Console.WriteLine("El libro ya está registrado."); // Muestra mensaje si el libro ya existe.
+                return; // Termina la ejecución del método sin registrar el libro.
+            }
+
+            Console.Write("Ingrese el título: "); // Solicita ingresar el título del libro.
+            string titulo = Console.ReadLine(); // Lee el título ingresado.
+            Console.Write("Ingrese el autor: "); // Solicita ingresar el autor del libro.
+            string autor = Console.ReadLine(); // Lee el autor ingresado.
+            Console.Write("Ingrese el año de publicación: "); // Solicita ingresar el año de publicación.
+            string anio = Console.ReadLine(); // Lee el año ingresado.
+
+            idsLibros.Add(idLibro); // Agrega el ID al conjunto para que no se repita.
+
+            biblioteca[idLibro] = new Dictionary<string, string>() // Agrega la información del libro al diccionario principal.
+            {
+                {"titulo", titulo }, // Asigna el título ingresado.
+                {"autor", autor }, // Asigna el autor ingresado.
+                {"anio", anio } // Asigna el año ingresado.
+            };
+
+            Console.WriteLine("Libro registrado correctamente."); // Muestra mensaje de éxito.
+        }
+
+        static void MostrarLibros() // Método para mostrar todos los libros registrados.
+        {
+            if (biblioteca.Count == 0) // Verifica si no hay libros registrados.
+            {
+                Console.WriteLine("No hay libros registrados."); // Muestra mensaje si está vacío.
+                return; // Termina la ejecución del método.
+            }
+
+            foreach (var libro in biblioteca) // Recorre todos los libros en el diccionario.
+            {
+                Console.WriteLine($"\nID: {libro.Key}"); // Muestra el ID del libro.
+                Console.WriteLine($"Título: {libro.Value["titulo"]}"); // Muestra el título del libro.
+                Console.WriteLine($"Autor: {libro.Value["autor"]}"); // Muestra el autor del libro.
+                Console.WriteLine($"Año: {libro.Value["anio"]}"); // Muestra el año de publicación del libro.
+            }
+        }
+
+        static void BuscarLibro() // Método para buscar un libro por ID.
+        {
+            Console.Write("Ingrese el ID del libro a buscar: "); // Solicita al usuario el ID a buscar.
+            string idLibro = Console.ReadLine(); // Lee el ID ingresado.
+
+            if (biblioteca.ContainsKey(idLibro)) // Verifica si el ID existe en el diccionario.
+            {
+                var libro = biblioteca[idLibro]; // Obtiene la información del libro.
+                Console.WriteLine("\nLibro encontrado:"); // Muestra mensaje de éxito.
+                Console.WriteLine($"Título: {libro["titulo"]}"); // Muestra el título del libro.
+                Console.WriteLine($"Autor: {libro["autor"]}"); // Muestra el autor del libro.
+                Console.WriteLine($"Año: {libro["anio"]}"); // Muestra el año del libro.
+            }
+            else // Si no se encuentra el libro
+            {
+                Console.WriteLine("Libro no encontrado."); // Muestra mensaje de error.
+            }
+        }
+    }
+}
